@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>African Delights Menu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #F2EBD1;
+            color: #333634;
+        }
+
+        .navbar {
+            background-color: #333634 !important;
+        }
+
+        .navbar-brand {
+            color: #E69123 !important;
+            font-weight: bold;
+            font-size: 1.8em;
+        }
+
+        .nav-link {
+            color: #E69123 !important;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #F2EBD1 !important;
+        }
+
+        .carousel-item {
+            height: 400px;
+            background-color: #E69123;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #F2EBD1;
+        }
+
+        .carousel-item h3 {
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-item p {
+            font-size: 1.2em;
+        }
+
+        .nav-tabs .nav-link {
+            color: #333634;
+            border-color: #E69123;
+            font-weight: bold;
+        }
+
+        .nav-tabs .nav-link.active {
+            background-color: #E69123;
+            color: #F2EBD1;
+            border-color: #E69123;
+        }
+
+        .nav-tabs .nav-link:hover {
+            border-color: #E69123;
+            color: #E69123;
+        }
+
+        .meal-card {
+            background-color: white;
+            border-left: 5px solid #E69123;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .meal-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #E69123;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(230, 145, 35, 0.3);
+        }
+
+        .meal-name {
+            color: #E69123;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-top: 15px;
+        }
+
+        .meal-description {
+            color: #666;
+            font-size: 0.95em;
+            margin-top: 10px;
+        }
+
+        .meal-price {
+            color: #333634;
+            font-weight: bold;
+            font-size: 1.3em;
+            border-top: 2px solid #E69123;
+            margin-top: 15px;
+            padding-top: 10px;
+        }
+
+        .dropdown-toggle::after {
+            border-color: #E69123;
+        }
+
+        .dropdown-item.active {
+            background-color: #E69123;
+        }
+
+        .dropdown-item:hover {
+            background-color: #E69123;
+            color: #F2EBD1;
+        }
+
+        .section-badge {
+            background-color: #E69123;
+            color: #F2EBD1;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 250px;
+            }
+
+            .carousel-item h3 {
+                font-size: 1.5em;
+            }
+
+            .carousel-item p {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Featured Meals Carousel -->
+    <div class="container-fluid mt-5">
+        <div id="mealCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#mealCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#mealCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#mealCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <h3>🍲 Garri & Water Fufu</h3>
+                    <p>Smooth and creamy cassava fufu served with light soup and fish or chicken - $12.99</p>
+                </div>
+                <div class="carousel-item">
+                    <h3>🥘 Achu Soup with Fufu</h3>
+                    <p>Creamy groundnut and corn flour soup from Cameroon with tender meat - $14.99</p>
+                </div>
+                <div class="carousel-item">
+                    <h3>🍖 Nyama Choma</h3>
+                    <p>Grilled meat Kenyan style served with rice and vegetables - $15.99</p>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#mealCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#mealCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Filter Dropdown & Price Filter -->
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <div class="dropdown">
+                    <button class="btn btn-warning dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown">
+                        Sort By
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+                        <li><a class="dropdown-item" href="#" onclick="sortMeals('name')">Meal Name (A-Z)</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="sortMeals('price-low')">Price (Low to High)</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="sortMeals('price-high')">Price (High to Low)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 text-end">
+                <button class="btn btn-outline-warning" id="toggleBtn" onclick="toggleAllMeals()">Show All Meals</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Tabs for Menu Categories -->
+        <ul class="nav nav-tabs" id="menuTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="west-tab" data-bs-toggle="tab" data-bs-target="#west" type="button">West African</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="central-tab" data-bs-toggle="tab" data-bs-target="#central" type="button">Central African</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="east-tab" data-bs-toggle="tab" data-bs-target="#east" type="button">East & South African</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sides-tab" data-bs-toggle="tab" data-bs-target="#sides" type="button">Sides & Snacks</button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="menuTabsContent">
+            <!-- West African Tab -->
+            <div class="tab-pane fade show active" id="west" role="tabpanel">
+                <div class="row mt-4">
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Garri+Fufu" alt="Garri & Water Fufu" class="meal-image">
+                            <div class="meal-name">Garri & Water Fufu</div>
+                            <div class="meal-description">Smooth and creamy cassava fufu served with light soup and fish or chicken</div>
+                            <div class="meal-price">$12.99</div>
+                        </img>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Jollof+Rice" alt="Jollof Rice" class="meal-image">
+                            <div class="meal-name">Jollof Rice</div>
+                            <div class="meal-description">Aromatic one-pot rice dish with tomato base, served with coleslaw</div>
+                            <div class="meal-price">$11.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Egusi+Soup" alt="Egusi Soup" class="meal-image">
+                            <div class="meal-name">Egusi Soup</div>
+                            <div class="meal-description">Rich melon seed soup with spinach, served with fufu or pounded yam</div>
+                            <div class="meal-price">$13.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Pepper+Soup" alt="Pepper Soup" class="meal-image">
+                            <div class="meal-name">Pepper Soup</div>
+                            <div class="meal-description">Spicy broth with meat, fish, or shrimp - perfect as an appetizer</div>
+                            <div class="meal-price">$10.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Pounded+Yam" alt="Pounded Yam & Okra Soup" class="meal-image">
+                            <div class="meal-name">Pounded Yam & Okra Soup</div>
+                            <div class="meal-description">Silky okra-based soup with meat, served with freshly pounded yam</div>
+                            <div class="meal-price">$14.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Suya" alt="Suya" class="meal-image">
+                            <div class="meal-name">Suya</div>
+                            <div class="meal-description">Grilled spiced meat skewers with peanut coating - African street food classic</div>
+                            <div class="meal-price">$12.99</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Central African Tab -->
+            <div class="tab-pane fade" id="central" role="tabpanel">
+                <div class="row mt-4">
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Eruor+Soup" alt="Eruor Bitter Leaves Soup" class="meal-image">
+                            <div class="meal-name">Eruor Bitter Leaves Soup</div>
+                            <div class="meal-description">Authentic Cameroon soup with bitter leaves, cocoyam, and meat</div>
+                            <div class="meal-price">$13.99</div>
+                        </img>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Achu+Soup" alt="Achu Soup with Fufu" class="meal-image">
+                            <div class="meal-name">Achu Soup with Fufu</div>
+                            <div class="meal-description">Creamy groundnut and corn flour soup from Cameroon with tender meat</div>
+                            <div class="meal-price">$14.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Fufu+Corn" alt="Fufu Corn & Vegetables" class="meal-image">
+                            <div class="meal-name">Fufu Corn & Vegetables</div>
+                            <div class="meal-description">Boiled corn fufu with mixed vegetables and your choice of protein</div>
+                            <div class="meal-price">$12.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Katikaki" alt="Katikaki (Yam Pepper Stew)" class="meal-image">
+                            <div class="meal-name">Katikaki (Yam Pepper Stew)</div>
+                            <div class="meal-description">Spicy yam and pepper stew with meat and palm oil</div>
+                            <div class="meal-price">$13.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Plantain+Fufu" alt="Plantain Fufu" class="meal-image">
+                            <div class="meal-name">Plantain Fufu</div>
+                            <div class="meal-description">Creamy plantain paste served with rich meat sauce</div>
+                            <div class="meal-price">$11.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Ndole" alt="Ndolé (Cameroon Greens)" class="meal-image">
+                            <div class="meal-name">Ndolé (Cameroon Greens)</div>
+                            <div class="meal-description">Leafy greens cooked with peanuts and meat</div>
+                            <div class="meal-price">$14.99</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- East & South African Tab -->
+            <div class="tab-pane fade" id="east" role="tabpanel">
+                <div class="row mt-4">
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Injera" alt="Injera & Misir Wot" class="meal-image">
+                            <div class="meal-name">Injera & Misir Wot</div>
+                            <div class="meal-description">Ethiopian spongy bread with spiced lentil stew</div>
+                            <div class="meal-price">$11.99</div>
+                        </img>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Doro+Wot" alt="Doro Wot" class="meal-image">
+                            <div class="meal-name">Doro Wot</div>
+                            <div class="meal-description">Ethiopian chicken stew with ginger and chili, served with injera</div>
+                            <div class="meal-price">$13.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Ugali" alt="Ugali with Sukuma Wiki" class="meal-image">
+                            <div class="meal-name">Ugali with Sukuma Wiki</div>
+                            <div class="meal-description">Kenyan cornmeal polenta with sautéed greens and meat</div>
+                            <div class="meal-price">$10.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Nyama+Choma" alt="Nyama Choma" class="meal-image">
+                            <div class="meal-name">Nyama Choma</div>
+                            <div class="meal-description">Grilled meat Kenyan style served with rice and vegetables</div>
+                            <div class="meal-price">$15.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Sadza" alt="Sadza & Relish" class="meal-image">
+                            <div class="meal-name">Sadza & Relish</div>
+                            <div class="meal-description">Zimbabwean cornmeal with spinach relish and protein</div>
+                            <div class="meal-price">$11.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Moroccan+Tagine" alt="Moroccan Tagine" class="meal-image">
+                            <div class="meal-name">Moroccan Tagine</div>
+                            <div class="meal-description">Slow-cooked stew with meat, dried fruits, and aromatic spices</div>
+                            <div class="meal-price">$14.99</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sides & Snacks Tab -->
+            <div class="tab-pane fade" id="sides" role="tabpanel">
+                <div class="row mt-4">
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Plantain+Chips" alt="Plantain Chips" class="meal-image">
+                            <div class="meal-name">Plantain Chips</div>
+                            <div class="meal-description">Crispy fried plantain slices - perfect as a snack or side</div>
+                            <div class="meal-price">$5.99</div>
+                        </img>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Couscous+Salad" alt="Couscous Salad" class="meal-image">
+                            <div class="meal-name">Couscous Salad</div>
+                            <div class="meal-description">North African couscous with fresh vegetables and herbs</div>
+                            <div class="meal-price">$7.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Cassava+Fries" alt="Fried Cassava Root" class="meal-image">
+                            <div class="meal-name">Fried Cassava Root</div>
+                            <div class="meal-description">Golden crispy cassava fries with spiced seasoning</div>
+                            <div class="meal-price">$6.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Pap" alt="Pap (Corn Porridge)" class="meal-image">
+                            <div class="meal-name">Pap (Corn Porridge)</div>
+                            <div class="meal-description">Creamy corn porridge - a light African breakfast favorite</div>
+                            <div class="meal-price">$5.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Corn+Beans" alt="Fried Corn & Beans" class="meal-image">
+                            <div class="meal-name">Fried Corn & Beans</div>
+                            <div class="meal-description">Crispy corn and bean fritters - delicious and savory</div>
+                            <div class="meal-price">$6.99</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="meal-card p-4">
+                            <img src="https://via.placeholder.com/300x200?text=Amala" alt="Amala (Yam Flour)" class="meal-image">
+                            <div class="meal-name">Amala (Yam Flour)</div>
+                            <div class="meal-description">Smooth yam flour preparation - Nigerian specialty</div>
+                            <div class="meal-price">$8.99</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // jQuery Fade Effect - Toggle all meals with fade animation
+        let allMealsVisible = true;
+
+        function toggleAllMeals() {
+            const toggleBtn = $('#toggleBtn');
+            const mealCards = $('.meal-card');
+
+            if (allMealsVisible) {
+                // Hide meals with fade effect
+                mealCards.fadeOut(600);
+                toggleBtn.text('Show All Meals');
+                allMealsVisible = false;
+            } else {
+                // Show meals with fade effect
+                mealCards.fadeIn(600);
+                toggleBtn.text('Hide All Meals');
+                allMealsVisible = true;
+            }
+        }
+
+        // Sort meals function
+        function sortMeals(sortBy) {
+            const tabs = document.querySelectorAll('.tab-pane');
+            
+            tabs.forEach(tab => {
+                const cards = Array.from(tab.querySelectorAll('.meal-card'));
+                
+                if (sortBy === 'name') {
+                    cards.sort((a, b) => {
+                        const nameA = a.querySelector('.meal-name').textContent;
+                        const nameB = b.querySelector('.meal-name').textContent;
+                        return nameA.localeCompare(nameB);
+                    });
+                } else if (sortBy === 'price-low') {
+                    cards.sort((a, b) => {
+                        const priceA = parseFloat(a.querySelector('.meal-price').textContent);
+                        const priceB = parseFloat(b.querySelector('.meal-price').textContent);
+                        return priceA - priceB;
+                    });
+                } else if (sortBy === 'price-high') {
+                    cards.sort((a, b) => {
+                        const priceA = parseFloat(a.querySelector('.meal-price').textContent);
+                        const priceB = parseFloat(b.querySelector('.meal-price').textContent);
+                        return priceB - priceA;
+                    });
+                }
+
+                // Re-append sorted cards
+                const container = tab.querySelector('.row');
+                cards.forEach(card => container.appendChild(card.parentElement));
+            });
+        }
+
+        // Animate tab transitions
+        $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+            $($(e.target).attr('data-bs-target')).find('.meal-card').fadeIn(400);
+        });
+    </script>
+</body>
+</html>
