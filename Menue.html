@@ -196,6 +196,185 @@
             font-weight: 600;
         }
 
+        /* ===== ORDER BUTTON ===== */
+        .order-btn {
+            background: linear-gradient(135deg, var(--amber-orange), #d87a1a);
+            color: var(--cream);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(230, 145, 35, 0.4);
+        }
+
+        .order-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ===== MODAL STYLING ===== */
+        .modal-header {
+            background: linear-gradient(135deg, var(--amber-orange), #d87a1a);
+            color: var(--cream);
+            border: none;
+        }
+
+        .modal-body {
+            background-color: var(--cream);
+            padding: 30px;
+        }
+
+        .form-label {
+            color: var(--charcoal);
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 2px solid var(--charcoal);
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--amber-orange);
+            box-shadow: 0 0 10px rgba(230, 145, 35, 0.3);
+            outline: none;
+        }
+
+        .payment-option {
+            border: 2px solid var(--charcoal);
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+
+        .payment-option:hover {
+            border-color: var(--amber-orange);
+            background-color: rgba(230, 145, 35, 0.1);
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .payment-option.selected {
+            border-color: var(--amber-orange);
+            background-color: rgba(230, 145, 35, 0.2);
+            font-weight: bold;
+        }
+
+        /* ===== RECEIPT STYLING ===== */
+        .receipt-container {
+            background-color: white;
+            border: 3px solid var(--amber-orange);
+            border-radius: 10px;
+            padding: 25px;
+            font-family: 'Courier New', monospace;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .receipt-header {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--amber-orange);
+            border-bottom: 2px dashed var(--amber-orange);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 0.95em;
+        }
+
+        .receipt-item strong {
+            color: var(--charcoal);
+        }
+
+        .receipt-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--charcoal);
+            border-top: 2px solid var(--amber-orange);
+            border-bottom: 2px solid var(--amber-orange);
+            margin: 15px 0;
+        }
+
+        .receipt-footer {
+            margin-top: 15px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .order-id {
+            background-color: var(--amber-orange);
+            color: var(--cream);
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .btn-close-custom {
+            background-color: var(--charcoal);
+            color: var(--cream);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .btn-close-custom:hover {
+            background-color: var(--amber-orange);
+        }
+
+        .submit-order-btn {
+            background: linear-gradient(135deg, var(--amber-orange), #d87a1a);
+            color: var(--cream);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(230, 145, 35, 0.4);
+        }
+
         /* ===== JQUERY ANIMATION EFFECTS ===== */
         .fade-in {
             opacity: 0;
@@ -409,56 +588,56 @@
                 {
                     name: "Garri & Fufu with Eru",
                     description: "Smooth cassava fufu served with nutritious Eru soup made from leafy greens and groundnuts",
-                    price: "$14.99",
+                    price: "7500CFFA",
                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
                     category: "soups"
                 },
                 {
                     name: "Achu Soup & Fufu",
                     description: "Creamy soup from Cameroon with cocoyam fufu, palm oil, and traditional spices",
-                    price: "$13.99",
+                    price: "5500CFFA",
                     image: "https://images.unsplash.com/photo-1585521537190-6a86c3a76888?w=400&h=300&fit=crop",
                     category: "soups"
                 },
                 {
                     name: "Jollof Rice",
                     description: "Aromatic one-pot rice with tomato base, bell peppers, and savory spices",
-                    price: "$12.99",
+                    price: "5000CFFA",
                     image: "https://images.unsplash.com/photo-1563379091339-ab0ae8113d0b?w=400&h=300&fit=crop",
                     category: "grains"
                 },
                 {
                     name: "Egusi Soup",
                     description: "Hearty melon seed soup with spinach, palm oil, and tender meat pieces",
-                    price: "$13.99",
+                    price: "7500CFFA",
                     image: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&h=300&fit=crop",
                     category: "soups"
                 },
                 {
                     name: "Fufu Corn & Vegetables",
                     description: "Smooth corn fufu paired with assorted fresh vegetables in light sauce",
-                    price: "$12.49",
+                    price: "6500CFFA",
                     image: "https://images.unsplash.com/photo-1543521521-e72d55e3ff70?w=400&h=300&fit=crop",
                     category: "vegetables"
                 },
                 {
                     name: "Kahtikaki (Okra Stew)",
                     description: "Traditional okra-based stew with tomatoes, onions, and authentic West African seasonings",
-                    price: "$11.99",
+                    price: "5500CFFA",
                     image: "https://images.unsplash.com/photo-1609501676725-7186f017a4b0?w=400&h=300&fit=crop",
                     category: "vegetables"
                 },
                 {
                     name: "Pounded Yam with Pepper Sauce",
                     description: "Silky smooth yam pounded to perfection, served with fiery pepper sauce",
-                    price: "$13.99",
+                    price: "7000CFFA",
                     image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop",
                     category: "grains"
                 },
                 {
                     name: "Moi Moi (Steamed Bean Cake)",
                     description: "Savory steamed cake made from ground beans, peppers, and spices",
-                    price: "$9.99",
+                    price: "6000CFFA",
                     image: "https://images.unsplash.com/photo-1596103442097-8b74394b95c6?w=400&h=300&fit=crop",
                     category: "sides"
                 }
@@ -467,56 +646,56 @@
                 {
                     name: "Ugali with Sukuma Wiki",
                     description: "Cornmeal mush served with sautéed collard greens, East African style",
-                    price: "$11.99",
+                    price: "5000CFFA",
                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
                     category: "grains"
                 },
                 {
                     name: "Nyama Choma",
                     description: "Grilled meat seasoned with traditional spices and served with tomato onion salad",
-                    price: "$16.99",
+                    price: "7500CFFA",
                     image: "https://images.unsplash.com/photo-1555939594-58d7cb561231?w=400&h=300&fit=crop",
                     category: "sides"
                 },
                 {
                     name: "Injera with Doro Wot",
                     description: "Spongy Ethiopian flatbread with spiced chicken stew from Ethiopia",
-                    price: "$14.99",
+                    price: "7500CFFA",
                     image: "https://images.unsplash.com/photo-1585521537190-6a86c3a76888?w=400&h=300&fit=crop",
                     category: "soups"
                 },
                 {
                     name: "Chapati & Beans",
                     description: "Flaky layered flatbread served with seasoned kidney beans",
-                    price: "$10.99",
+                    price: "6000CFFA",
                     image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop",
                     category: "sides"
                 },
                 {
                     name: "Githeri (Corn & Beans)",
                     description: "Kenyan comfort food with maize, beans, and aromatic spices",
-                    price: "$10.49",
+                    price: "5500CFFA",
                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
                     category: "grains"
                 },
                 {
                     name: "Samosas (6 pieces)",
                     description: "Crispy pastry pockets filled with spiced meat or vegetables",
-                    price: "$7.99",
+                    price: "4500CFFA",
                     image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
                     category: "sides"
                 },
                 {
                     name: "Lentil Curry with Rice",
                     description: "Aromatic lentil curry served over fluffy rice, East African variation",
-                    price: "$12.99",
+                    price: "6000CFFA",
                     image: "https://images.unsplash.com/photo-1585521537190-6a86c3a76888?w=400&h=300&fit=crop",
                     category: "soups"
                 },
                 {
                     name: "Matoke (Banana Stew)",
                     description: "Ugandan favorite with plantains cooked in tomato and onion sauce",
-                    price: "$11.99",
+                    price: "5000CFFA",
                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
                     category: "vegetables"
                 }
@@ -525,56 +704,56 @@
                 {
                     name: "Ndolé (Spinach & Peanut Stew)",
                     description: "Cameroon classic with bitter leaves, peanut butter, and tender meat",
-                    price: "$13.99",
+                    price: "7000CFFA",
                     image: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&h=300&fit=crop",
                     category: "soups"
                 },
                 {
                     name: "Poulet à la Sauce d'Arachide",
                     description: "Chicken in rich peanut sauce with traditional Central African spices",
-                    price: "$14.99",
+                    price: "8000CFFA",
                     image: "https://images.unsplash.com/photo-1555939594-58d7cb561231?w=400&h=300&fit=crop",
                     category: "soups"
                 },
                 {
                     name: "Cassava Leaves Stew",
                     description: "Nutritious stew made from cassava leaves with coconut milk and meat",
-                    price: "$12.99",
+                    price: "7000CFFA",
                     image: "https://images.unsplash.com/photo-1543521521-e72d55e3ff70?w=400&h=300&fit=crop",
                     category: "vegetables"
                 },
                 {
                     name: "Plantain Porridge",
                     description: "Creamy porridge with ripe plantains, spices, and protein",
-                    price: "$11.49",
+                    price: "5500CFFA",
                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
                     category: "grains"
                 },
                 {
                     name: "Grilled Fish with Mango Salsa",
                     description: "Fresh grilled fish topped with tropical mango and lime salsa",
-                    price: "$15.99",
+                    price: "9000CFFA",
                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
                     category: "sides"
                 },
                 {
                     name: "Gari Socaré (Fried Cassava Granules)",
                     description: "Crispy fried cassava with spices, a beloved Central African snack",
-                    price: "$8.99",
+                    price: "5000CFFA",
                     image: "https://images.unsplash.com/photo-1599599810694-b5ac4dd64135?w=400&h=300&fit=crop",
                     category: "sides"
                 },
                 {
                     name: "Palm Butter Soup",
                     description: "Rich soup made from palm fruit with spinach and smoked meats",
-                    price: "$13.49",
+                    price: "7000CFFA",
                     image: "https://images.unsplash.com/photo-1585521537190-6a86c3a76888?w=400&h=300&fit=crop",
                     category: "soups"
                 },
                 {
                     name: "Fufu Banane (Plantain Fufu)",
                     description: "Smooth plantain paste served with traditional soup",
-                    price: "$12.99",
+                    price: "6500CFFA",
                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
                     category: "grains"
                 }
@@ -583,56 +762,56 @@
                 {
                     name: "Pap & Vleis (Corn Porridge & Meat)",
                     description: "South African comfort dish - creamy corn porridge with grilled sausages",
-                    price: "$13.99",
+                    price: "7000CFFA",
                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
                     category: "grains"
                 },
                 {
                     name: "Bunny Chow",
                     description: "Hollowed bread loaf filled with spiced curry, South African street food",
-                    price: "$11.99",
+                    price: "6000CFFA",
                     image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop",
                     category: "sides"
                 },
                 {
                     name: "Braai (Grilled Mixed Meat)",
                     description: "Traditional South African BBQ with selection of grilled meats and vegetables",
-                    price: "$17.99",
+                    price: "8500CFFA",
                     image: "https://images.unsplash.com/photo-1555939594-58d7cb561231?w=400&h=300&fit=crop",
                     category: "sides"
                 },
                 {
                     name: "Sadza ne Nyama (Cornmeal & Meat)",
                     description: "Zimbabwe specialty - polenta-like cornmeal with savory meat sauce",
-                    price: "$12.99",
+                    price: "6000CFFA",
                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
                     category: "grains"
                 },
                 {
                     name: "Mogodu (Tripe Stew)",
                     description: "Traditional South African delicacy with tender tripe and vegetables",
-                    price: "$11.99",
+                    price: "5000CFFA",
                     image: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&h=300&fit=crop",
                     category: "soups"
                 },
                 {
                     name: "Boerewors with Pap",
                     description: "Spiced farmer's sausage served with traditional corn porridge",
-                    price: "$12.49",
+                    price: "6000CFFA",
                     image: "https://images.unsplash.com/photo-1555939594-58d7cb561231?w=400&h=300&fit=crop",
                     category: "sides"
                 },
                 {
                     name: "Umngqusho (Maize & Beans)",
                     description: "Traditional Xhosa dish of maize and beans cooked together",
-                    price: "$10.99",
+                    price: "6000CFFA",
                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
                     category: "grains"
                 },
                 {
                     name: "Vetkoek with Jam & Cheese",
                     description: "Fried dough bread served sweet with jam or savory with cheese",
-                    price: "$9.99",
+                    price: "6000CFFA",
                     image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop",
                     category: "sides"
                 }
@@ -649,8 +828,9 @@
                         <div class="meal-name">${meal.name}</div>
                         <p class="meal-description">${meal.description}</p>
                         <div class="meal-price">${meal.price}</div>
+                        <button class="order-btn" onclick="openOrderModal('${meal.name}', '${meal.price}')">Order Now</button>
                     </div>
-                </img>
+                </div>
             `;
         }
 
@@ -704,7 +884,190 @@
         }).on('mouseleave', '.meal-card', function() {
             $(this).find('.meal-image').removeClass('pulse');
         });
+
+        // ===== ORDER SYSTEM =====
+        let orders = [];
+
+        function openOrderModal(mealName, mealPrice) {
+            $('#orderMealName').text(mealName);
+            $('#orderMealPrice').text(mealPrice);
+            $('#orderForm')[0].reset();
+            $('#receiptSection').hide();
+            $('#orderForm').show();
+            
+            const modal = new bootstrap.Modal(document.getElementById('orderModal'));
+            modal.show();
+        }
+
+        $('#orderForm').on('submit', function(e) {
+            e.preventDefault();
+
+            const mealName = $('#orderMealName').text();
+            const mealPrice = parseFloat($('#orderMealPrice').text().replace('$', ''));
+            const quantity = parseInt($('#quantityInput').val()) || 1;
+            const streetAddress = $('#streetAddressInput').val();
+            const specialInstructions = $('#specialInstructionsInput').val() || 'No special instructions';
+            const paymentMethod = $('input[name="paymentMethod"]:checked').val();
+
+            if (!streetAddress) {
+                alert('Please enter your street address');
+                return;
+            }
+
+            if (!paymentMethod) {
+                alert('Please select a payment method');
+                return;
+            }
+
+            const totalPrice = (mealPrice * quantity).toFixed(2);
+            const orderId = 'AFD-' + Date.now();
+            const orderTime = new Date().toLocaleString();
+
+            const order = {
+                id: orderId,
+                mealName: mealName,
+                quantity: quantity,
+                unitPrice: mealPrice.toFixed(2),
+                totalPrice: totalPrice,
+                streetAddress: streetAddress,
+                specialInstructions: specialInstructions,
+                paymentMethod: paymentMethod,
+                orderTime: orderTime
+            };
+
+            orders.push(order);
+            displayReceipt(order);
+        });
+
+        function displayReceipt(order) {
+            $('#receiptOrderId').text(order.id);
+            $('#receiptMealName').text(order.mealName);
+            $('#receiptQuantity').text(order.quantity);
+            $('#receiptUnitPrice').text('$' + order.unitPrice);
+            $('#receiptTotalPrice').text('$' + order.totalPrice);
+            $('#receiptAddress').text(order.streetAddress);
+            $('#receiptSpecialInstructions').text(order.specialInstructions);
+            $('#receiptPaymentMethod').text(order.paymentMethod === 'mtn' ? 'MTN Mobile Money (MTN Momo)' : 'Cash on Delivery');
+            $('#receiptOrderTime').text(order.orderTime);
+
+            $('#orderForm').hide();
+            $('#receiptSection').slideDown(600);
+        }
+
+        // Payment method selection with visual feedback
+        $('.payment-option').on('click', function() {
+            $('.payment-option').removeClass('selected');
+            $(this).addClass('selected');
+            $(this).find('input[type="radio"]').prop('checked', true);
+        });
+
+        // Close order modal and reset form
+        $('#orderModal').on('hidden.bs.modal', function() {
+            $('#orderForm')[0].reset();
+            $('.payment-option').removeClass('selected');
+        });
     </script>
+
+    <!-- ===== ORDER MODAL ===== -->
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Place Your Order</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- ORDER FORM -->
+                    <form id="orderForm">
+                        <div class="alert alert-info">
+                            <strong>Meal:</strong> <span id="orderMealName"></span> | <strong>Price:</strong> <span id="orderMealPrice"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="quantityInput" class="form-label">Quantity</label>
+                            <input type="number" class="form-control" id="quantityInput" name="quantity" min="1" value="1" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="streetAddressInput" class="form-label">Street Address *</label>
+                            <textarea class="form-control" id="streetAddressInput" name="streetAddress" rows="2" placeholder="Enter your delivery address" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="specialInstructionsInput" class="form-label">Special Instructions/Notes</label>
+                            <textarea class="form-control" id="specialInstructionsInput" name="specialInstructions" rows="3" placeholder="Any special requests? E.g., Extra spicy, no onions, etc."></textarea>
+                        </div>
+
+                        <label class="form-label">Payment Method *</label>
+                        <div class="payment-option">
+                            <input type="radio" id="paymentMtn" name="paymentMethod" value="mtn" required>
+                            <label for="paymentMtn" style="cursor: pointer; margin: 0;">
+                                💳 MTN Mobile Money (MTN Momo)
+                            </label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" id="paymentCod" name="paymentMethod" value="cod" required>
+                            <label for="paymentCod" style="cursor: pointer; margin: 0;">
+                                🚚 Cash on Delivery (COD)
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-order-btn">Place Order</button>
+                    </form>
+
+                    <!-- RECEIPT SECTION -->
+                    <div id="receiptSection" style="display: none;">
+                        <div class="receipt-container">
+                            <div class="receipt-header">✅ ORDER CONFIRMED ✅</div>
+                            <div class="order-id">Order ID: <span id="receiptOrderId"></span></div>
+                            
+                            <div class="receipt-item">
+                                <strong>Meal Name:</strong>
+                                <span id="receiptMealName"></span>
+                            </div>
+                            <div class="receipt-item">
+                                <strong>Quantity:</strong>
+                                <span id="receiptQuantity"></span>
+                            </div>
+                            <div class="receipt-item">
+                                <strong>Unit Price:</strong>
+                                <span id="receiptUnitPrice"></span>
+                            </div>
+
+                            <div class="receipt-total">
+                                <strong>Total Amount:</strong>
+                                <span id="receiptTotalPrice"></span>
+                            </div>
+
+                            <div class="receipt-item">
+                                <strong>Delivery Address:</strong>
+                                <span id="receiptAddress"></span>
+                            </div>
+                            <div class="receipt-item">
+                                <strong>Special Instructions:</strong>
+                                <span id="receiptSpecialInstructions"></span>
+                            </div>
+                            <div class="receipt-item">
+                                <strong>Payment Method:</strong>
+                                <span id="receiptPaymentMethod"></span>
+                            </div>
+
+                            <div class="receipt-footer">
+                                <div style="margin: 15px 0;">
+                                    <strong>Order Time:</strong> <span id="receiptOrderTime"></span>
+                                </div>
+                                <p style="color: var(--amber-orange); font-weight: bold;">Thank you for your order! 🙏</p>
+                                <p>Your delicious meal will be prepared and delivered soon.</p>
+                                <p style="font-size: 0.85em; color: #999;">Keep your Order ID for tracking purposes</p>
+                            </div>
+
+                            <button type="button" class="btn-close-custom" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </body>
 </html>
