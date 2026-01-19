@@ -9,7 +9,7 @@
         :root {
             --amber-orange: #E69123;
             --cream: #F2EBD1;
-            --charcoal: #333634;
+            --Forest: #324B2C;
         }
 
         * {
@@ -54,13 +54,13 @@
 
         .carousel-control-prev-icon,
         .carousel-control-next-icon {
-            background-color: var(--charcoal);
+            background-color: var(--Forests);
             border-radius: 50%;
         }
 
         /* ===== CATEGORY DROPDOWN & FILTERS ===== */
         .filter-section {
-            background-color: var(--charcoal);
+            background-color: var(--Forest);
             padding: 25px 0;
             margin-bottom: 40px;
         }
@@ -373,6 +373,86 @@
         .submit-order-btn:hover {
             transform: translateY(-3px);
             box-shadow: 0 8px 15px rgba(230, 145, 35, 0.4);
+        }
+
+        /* ===== MTN CARD FORM ===== */
+        .card-form {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .card-form.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-form h5 {
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .card-form .form-label {
+            color: white;
+            margin-top: 12px;
+        }
+
+        .card-form .form-control {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 2px solid white;
+            padding: 12px;
+            margin-top: 5px;
+        }
+
+        .card-form .form-control:focus {
+            background-color: white;
+            border-color: var(--amber-orange);
+            box-shadow: none;
+        }
+
+        .card-inputs {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .card-inputs .form-group:last-child {
+            grid-column: span 2;
+        }
+
+        /* ===== DOWNLOAD BUTTON ===== */
+        .download-receipt-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .download-receipt-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(40, 167, 69, 0.4);
         }
 
         /* ===== JQUERY ANIMATION EFFECTS ===== */
@@ -919,6 +999,36 @@
                 return;
             }
 
+            // If MTN is selected, validate card details
+            if (paymentMethod === 'mtn') {
+                const cardHolder = $('#cardHolderInput').val();
+                const cardNumber = $('#cardNumberInput').val();
+                const expiryDate = $('#expiryDateInput').val();
+                const cvv = $('#cvvInput').val();
+
+                if (!cardHolder || !cardNumber || !expiryDate || !cvv) {
+                    alert('Please fill in all card details');
+                    return;
+                }
+
+                // Basic card validation
+                if (cardNumber.replace(/\s/g, '').length !== 16) {
+                    alert('Card number must be 16 digits');
+                    return;
+                }
+
+                if (cvv.length !== 3) {
+                    alert('CVV must be 3 digits');
+                    return;
+                }
+
+                // Validate expiry date format (MM/YY)
+                if (!/^\d{2}\/\d{2}$/.test(expiryDate)) {
+                    alert('Expiry date must be in MM/YY format');
+                    return;
+                }
+            }
+
             const totalPrice = (mealPrice * quantity).toFixed(2);
             const orderId = 'AFD-' + Date.now();
             const orderTime = new Date().toLocaleString();
@@ -954,17 +1064,109 @@
             $('#receiptSection').slideDown(600);
         }
 
-        // Payment method selection with visual feedback
+        // Download receipt as text file
+        function downloadReceipt() {
+            const orderId = $('#receiptOrderId').text();
+            const mealName = $('#receiptMealName').text();
+            const quantity = $('#receiptQuantity').text();
+            const unitPrice = $('#receiptUnitPrice').text();
+            const totalPrice = $('#receiptTotalPrice').text();
+            const address = $('#receiptAddress').text();
+            const instructions = $('#receiptSpecialInstructions').text();
+            const paymentMethod = $('#receiptPaymentMethod').text();
+            const orderTime = $('#receiptOrderTime').text();
+
+            const receiptContent = `
+╔════════════════════════════════════════════════════════════════╗
+║                    AFRICAN DELIGHTS                            ║
+║                      ORDER RECEIPT                             ║
+╚════════════════════════════════════════════════════════════════╝
+
+ORDER ID: ${orderId}
+ORDER TIME: ${orderTime}
+
+─────────────────────────────────────────────────────────────────
+MEAL DETAILS
+─────────────────────────────────────────────────────────────────
+Meal Name:             ${mealName}
+Quantity:              ${quantity}
+Unit Price:            ${unitPrice}
+
+═════════════════════════════════════════════════════════════════
+TOTAL AMOUNT:          ${totalPrice}
+═════════════════════════════════════════════════════════════════
+
+DELIVERY INFORMATION
+─────────────────────────────────────────────────────────────────
+Delivery Address:      ${address}
+Special Instructions:  ${instructions}
+
+PAYMENT METHOD
+─────────────────────────────────────────────────────────────────
+Payment Type:          ${paymentMethod}
+
+═════════════════════════════════════════════════════════════════
+
+✓ Order Confirmed!
+Thank you for your order from African Delights!
+Your delicious meal will be prepared and delivered soon.
+
+Keep this receipt for your records.
+For support, contact us at: info@africadelights.com
+
+═════════════════════════════════════════════════════════════════
+            `;
+
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(receiptContent));
+            element.setAttribute('download', `Receipt_${orderId}.txt`);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        // Payment method selection with visual feedback and card form toggle
         $('.payment-option').on('click', function() {
             $('.payment-option').removeClass('selected');
             $(this).addClass('selected');
+            const paymentValue = $(this).find('input[type="radio"]').val();
             $(this).find('input[type="radio"]').prop('checked', true);
+
+            // Show/hide card form based on payment method
+            if (paymentValue === 'mtn') {
+                $('.card-form').addClass('show');
+            } else {
+                $('.card-form').removeClass('show');
+            }
+        });
+
+        // Format card number input
+        $('#cardNumberInput').on('input', function() {
+            let value = $(this).val().replace(/\s/g, '');
+            let formattedValue = value.replace(/(\d{4})/g, '$1 ').trim();
+            $(this).val(formattedValue);
+        });
+
+        // Format expiry date input
+        $('#expiryDateInput').on('input', function() {
+            let value = $(this).val().replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            $(this).val(value);
+        });
+
+        // CVV input - only numbers
+        $('#cvvInput').on('input', function() {
+            $(this).val($(this).val().replace(/\D/g, '').substring(0, 3));
         });
 
         // Close order modal and reset form
         $('#orderModal').on('hidden.bs.modal', function() {
             $('#orderForm')[0].reset();
             $('.payment-option').removeClass('selected');
+            $('.card-form').removeClass('show');
         });
     </script>
 
@@ -1010,6 +1212,36 @@
                             <label for="paymentCod" style="cursor: pointer; margin: 0;">
                                 🚚 Cash on Delivery (COD)
                             </label>
+                        </div>
+
+                        <!-- MTN CARD DETAILS FORM -->
+                        <div class="card-form">
+                            <h5>💳 MTN Virtual Card Details</h5>
+                            
+                            <div class="form-group">
+                                <label for="cardHolderInput" class="form-label">Cardholder Name</label>
+                                <input type="text" class="form-control" id="cardHolderInput" placeholder="John Doe" maxlength="50">
+                            </div>
+
+                            <div class="card-inputs">
+                                <div class="form-group">
+                                    <label for="cardNumberInput" class="form-label">Card Number</label>
+                                    <input type="text" class="form-control" id="cardNumberInput" placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvvInput" class="form-label">CVV</label>
+                                    <input type="text" class="form-control" id="cvvInput" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expiryDateInput" class="form-label">Expiry Date (MM/YY)</label>
+                                <input type="text" class="form-control" id="expiryDateInput" placeholder="12/25" maxlength="5">
+                            </div>
+
+                            <small style="color: white; display: block; margin-top: 15px; text-align: center;">
+                                🔒 Your card details are secure and will be processed safely
+                            </small>
                         </div>
 
                         <button type="submit" class="submit-order-btn">Place Order</button>
@@ -1061,7 +1293,10 @@
                                 <p style="font-size: 0.85em; color: #999;">Keep your Order ID for tracking purposes</p>
                             </div>
 
-                            <button type="button" class="btn-close-custom" data-bs-dismiss="modal">Close</button>
+                            <div style="text-align: center; margin-top: 20px;">
+                                <button type="button" class="download-receipt-btn" onclick="downloadReceipt()">📥 Download Receipt</button>
+                                <button type="button" class="btn-close-custom" data-bs-dismiss="modal">Close</button>
+                            </div>
                         </div>
                     </div>
                 </div>
